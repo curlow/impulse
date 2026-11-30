@@ -229,3 +229,99 @@ section {
     border-radius: 24px;
 }
 
+.programs__title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.programs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.program-card {
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+  border: 1px solid #eaeaea;
+  border-radius: 24px;
+  padding: 28px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.program-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.program-card__badge {
+  display: inline-block;
+  background-color: #ffe8e6;
+  color: #D9261D;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.program-card__title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #1a1a1a;
+}
+
+.program-card__desc {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.program-card__info {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+  border-top: 1px solid #e5e5e5;
+  padding-top: 16px;
+}
+
+/* Прижимаем кнопку к низу карточки */
+.program-card__btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 14px 20px;
+  background-color: #D9261D;
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.program-card__btn:hover {
+  background-color: #ff5d54;
+}
+
+/* Адаптив для планшетов и смартфонов */
+@media (max-width: 992px) {
+  .programs__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .programs__grid {
+    grid-template-columns: 1fr;
+  }
+}
