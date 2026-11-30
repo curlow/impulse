@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Импульс</title>
+    <link href="reset.css" rel="stylesheet" />
+    <link href="style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <a href="#hero" class="logo">
+          <img src="/images/logo.png" alt="Логотип Импульс" class="logo__img" />
+        </a>
+
+        <nav class="nav" id="nav">
+          <ul class="nav__items">
+            <li class="nav__item">
+              <a href="#hero" class="nav__link">Главная</a>
+            </li>
+            <li class="nav__item">
+              <a href="#coaches" class="nav__link">Тренеры</a>
+            </li>
+            <li class="nav__item">
+              <a href="#programs" class="nav__link">Секции</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header__actions">
+          <button type="button" class="actions__btn">
+            Записаться на занятия
+          </button>
+
+          <button
+            type="button"
+            class="burger"
+            id="burger"
+            aria-label="Открыть меню"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="main">
+      <section class="hero" id="hero">
+        <div class="container">
+          <aside class="rectangle">
+            <img
+              class="rectangle__img"
+              src="images/court.jpg"
+              alt="Комплекс упражнений"
+            />
+          </aside>
+          <aside class="actions">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </aside>
+        </div>
+      </section>
+      <section class="coaches" id="coaches">
+        <div class="container">
+          <h2 class="coaches__title">Тренеры</h2>
+          <div class="coaches__grid">
+            <article class="card">
+              <div class="content">
+                <img
+                  class="content__img"
+                  src="images/trener.jpg"
+                  alt="Светлана Агалакова"
+                />
+              </div>
+            </article>
+            <article class="card">
+              <div class="content">
+                <img
+                  class="content__img"
+                  src="images/trener.jpg"
+                  alt="Светлана Агалакова"
+                />
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="programs" id="programs">
+        <div class="container">
+            
+        </div>
+      </section>
+    </main>
+
+    <footer></footer>
+    <script>
+      const burger = document.getElementById("burger");
+      const nav = document.getElementById("nav");
+      const navLinks = document.querySelectorAll(".nav__link");
+
+      burger.addEventListener("click", () => {
+        burger.classList.toggle("is-active");
+        nav.classList.toggle("is-open");
+      });
+
+      navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          burger.classList.remove("is-active");
+          nav.classList.remove("is-open");
+        });
+      });
+    </script>
+  </body>
+</html>

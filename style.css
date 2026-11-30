@@ -1,0 +1,231 @@
+.container {
+  max-width: 1200px;       /* Максимальная ширина контента */
+  margin-inline: auto;     /* Центрирование по горизонтали */
+  padding-inline: 16px;    /* Безопасные отступы по бокам на мобильных */
+}
+
+.logo__img {
+    object-fit: cover;
+    width: 150px;
+    height: auto;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  padding-block: 4px;
+  background-color: #fff;
+  z-index: 100;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Стили кнопки-бургера (скрыта на ПК) */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.burger span {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: #333;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* Адаптив для планшетов и телефонов */
+@media (max-width: 768px) {
+  .burger {
+    display: flex; /* Показываем бургер */
+  }
+
+  .logo__img {
+    width: 110px; /* Чуть уменьшаем логотип, чтобы всё поместилось в ряд */
+  }
+
+  .actions__btn {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+
+  /* Прячем меню и делаем его выпадающим */
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    padding: 24px 16px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    
+    /* Плавное появление */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  /* Класс, который добавляется через JS при клике */
+  .nav.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav__items {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav__link {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  /* Анимация бургера в крестик */
+  .burger.is-active span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+  .burger.is-active span:nth-child(2) {
+    opacity: 0;
+  }
+  .burger.is-active span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+}
+
+/* На совсем узких экранах (меньше 420px) */
+@media (max-width: 420px) {
+  .actions__btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+.header__container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav__items {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+}
+
+.nav__item {
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.nav__item:hover {
+  border-bottom-color: #ff6254;
+}
+
+
+/* Плавная кнопка в обе стороны */
+.actions__btn {
+  background-color: #D9261D;
+  padding: 15px 24px; /* Чуть шире по бокам, чтобы текст не упирался в скругления */
+  font-weight: 500;
+  border-radius: 30px;
+  font-size: 16px;
+  color: #fff;
+  display: inline-block;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.actions__btn:hover {
+  background-color: #ff5d54;
+  transform: scale(1.05);
+}
+
+section {
+    margin-block: 48px;
+}
+
+
+
+.rectangle {
+    width: 100%;
+    aspect-ratio: 16 / 9; 
+    max-height: 400px;
+    
+    background-color: #333;
+    border-radius: 30px;
+    overflow: hidden;
+    position: relative;
+}
+
+.rectangle__img {
+    display: block;
+    object-fit: cover;
+    object-position: center 60%; 
+    width: 100%;
+    height: 100%;
+}
+
+.actions {
+    display: flex;
+    flex-direction: row;
+    margin-top: 16px;
+    justify-content: center;
+    gap: 20px;
+}
+
+.actions span {
+    background-color: #FF8F8F;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.actions span:first-child {
+    background-color: #FF4848;
+}
+
+.coaches__title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.coaches__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+}
+
+@media (max-width: 768px) {
+  .coaches__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.content__img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    
+    height: auto;
+    border-radius: 24px;
+}
+
